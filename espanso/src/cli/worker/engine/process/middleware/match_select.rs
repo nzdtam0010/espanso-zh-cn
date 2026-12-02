@@ -77,7 +77,7 @@ impl MatchSelector for MatchSelectorAdapter<'_> {
             .collect();
 
         let hint = if is_search {
-            Some("Search matches by content or trigger (or type > to see commands)")
+            Some("按内容或触发词搜索匹配项（输入 > 查看内置命令）")
         } else {
             None
         };

@@ -36,7 +36,7 @@ TextViewFrame::TextViewFrame(wxWindow *parent, wxWindowID id,
     bSizer2->Add(0, 0, 1, wxEXPAND, 5);
 
     copy_to_clipboard_btn =
-        new wxButton(this, wxID_ANY, wxT("Copy to Clipboard"),
+        new wxButton(this, wxID_ANY, wxString::FromUTF8("复制到剪贴板"),
                      wxDefaultPosition, wxDefaultSize, 0);
 
     copy_to_clipboard_btn->SetDefault();

@@ -1,0 +1,218 @@
+name: Release All Platforms (zh-CN)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v2.4.1-zh.1). Leave empty to auto-derive from Cargo.toml"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  CARGO_TERM_COLOR: always
+
+jobs:
+  prepare-release:
+    name: Prepare Release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ inputs.tag }}" ]]; then
+            TAG="${{ inputs.tag }}"
+          else
+            VER=$(grep '^version' espanso/Cargo.toml | head -n1 | awk -F '"' '{ print $2 }')
+            TAG="v${VER}-zh.1"
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "Using release tag: ${TAG}"
+      - name: Create GitHub Release if not exists
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists"
+          else
+            gh release create "${TAG}" \
+              --title "Espanso 简体中文版 ${TAG}" \
+              --notes "Espanso 全平台简体中文版自动构建发布（Windows 安装版/便携版、macOS Universal、Linux X11/Wayland）。" \
+              --target "${GITHUB_SHA}"
+          fi
+
+  windows:
+    name: Windows (x86_64)
+    needs: [prepare-release]
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-release-cargo-${{ hashFiles('**/Cargo.lock') }}
+      - name: Build
+        run: |
+          cargo build \
+            -p espanso \
+            --no-default-features \
+            --features modulo,native-tls \
+            --release
+      - name: Test
+        run: |
+          cargo test \
+            --release \
+            --workspace \
+            --exclude espanso-modulo \
+            --exclude espanso-ipc \
+            --no-default-features \
+            --features native-tls
+      - name: Build resources
+        shell: pwsh
+        run: |
+          $env:EXEC_PATH = "target\release\espanso.exe"
+          scripts\build_windows_resources.ps1
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress
+      - name: Build installer
+        shell: pwsh
+        run: |
+          Install-Module -Name 'PSTOML' -Force
+          scripts\build_windows_installer.ps1
+      - name: Build portable archive
+        shell: pwsh
+        run: |
+          scripts\build_windows_portable.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x86_64
+          path: |
+            target/windows/Espanso-Win-Installer-x86_64.exe
+            target/windows/Espanso-Win-Portable-x86_64.zip
+      - name: Upload to GitHub Release
+        run: |
+          gh release upload "${{ needs.prepare-release.outputs.tag }}" \
+            target/windows/Espanso-Win-Installer-x86_64.exe \
+            target/windows/Espanso-Win-Portable-x86_64.zip \
+            --clobber
+
+  linux-x11-appimage:
+    name: Linux X11 AppImage
+    needs: [prepare-release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build docker image
+        run: sudo docker build -t espanso-ubuntu . -f .github/scripts/Dockerfile
+      - name: Build AppImage
+        run: sudo docker run --rm -v "$(pwd):/shared" espanso-ubuntu espanso/.github/scripts/ubuntu/build_appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux-X11-AppImage
+          path: Espanso-X11.AppImage
+      - name: Upload to GitHub Release
+        run: |
+          gh release upload "${{ needs.prepare-release.outputs.tag }}" \
+            Espanso-X11.AppImage \
+            --clobber
+
+  linux-deb:
+    name: Linux Deb (X11 & Wayland)
+    needs: [prepare-release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build docker image
+        run: sudo docker build -t espanso-ubuntu . -f .github/scripts/Dockerfile
+      - name: Build Deb packages
+        run: sudo docker run --rm -v "$(pwd):/shared" espanso-ubuntu espanso/.github/scripts/ubuntu/build_deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux-Deb
+          path: |
+            espanso-debian-x11-amd64.deb
+            espanso-debian-wayland-amd64.deb
+      - name: Upload to GitHub Release
+        run: |
+          gh release upload "${{ needs.prepare-release.outputs.tag }}" \
+            espanso-debian-x11-amd64.deb \
+            espanso-debian-wayland-amd64.deb \
+            --clobber
+
+  macos:
+    name: macOS (Universal)
+    needs: [prepare-release]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-release-cargo-${{ hashFiles('**/Cargo.lock') }}
+      - name: Test
+        run: |
+          rustup target add x86_64-apple-darwin
+          cargo test \
+            -p espanso \
+            --target x86_64-apple-darwin \
+            --no-default-features \
+            --features native-tls,modulo
+          cargo test \
+            -p espanso \
+            --target aarch64-apple-darwin \
+            --no-default-features \
+            --features native-tls,modulo
+      - name: Build Universal App Bundle
+        run: |
+          rustup target add x86_64-apple-darwin
+          cargo build \
+            -p espanso \
+            --target x86_64-apple-darwin \
+            --release \
+            --no-default-features \
+            --features native-tls,modulo
+          cargo build \
+            -p espanso \
+            --target aarch64-apple-darwin \
+            --release \
+            --no-default-features \
+            --features native-tls,modulo
+          bash ./scripts/create_bundle.sh
+      - name: Create DMG and ZIP archives
+        run: |
+          hdiutil create -volname "Espanso" \
+            -srcfolder target/mac/Espanso.app \
+            -ov -format UDZO \
+            Espanso-Mac-Universal.dmg
+          ditto -c -k --sequesterRsrc --keepParent target/mac/Espanso.app Espanso-Mac-Universal.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS-Universal
+          path: |
+            Espanso-Mac-Universal.dmg
+            Espanso-Mac-Universal.zip
+      - name: Upload to GitHub Release
+        run: |
+          gh release upload "${{ needs.prepare-release.outputs.tag }}" \
+            Espanso-Mac-Universal.dmg \
+            Espanso-Mac-Universal.zip \
+            --clobber

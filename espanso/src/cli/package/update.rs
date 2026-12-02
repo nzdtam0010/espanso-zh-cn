@@ -39,7 +39,7 @@ pub fn update_package(paths: &Paths, matches: &ArgMatches) -> Result<UpdateResul
 
     let packages_to_update = if package_name == "all" {
         let packages = archiver.list()?;
-        info_println!("updating {} packages", packages.len());
+        info_println!("正在更新 {} 个扩展包", packages.len());
 
         packages
             .into_iter()
@@ -56,7 +56,7 @@ pub fn update_package(paths: &Paths, matches: &ArgMatches) -> Result<UpdateResul
 
     for package_name in &packages_to_update {
         if let Err(err) = perform_package_update(paths, &*archiver, package_name) {
-            error_eprintln!("error updating package '{}': {:?}", package_name, err);
+            error_eprintln!("更新扩展包 '{}' 时出错：{:?}", package_name, err);
             update_errors.push(err);
         }
     }
@@ -75,16 +75,16 @@ fn perform_package_update(
     archiver: &dyn Archiver,
     package_name: &str,
 ) -> Result<()> {
-    info_println!("updating package: {}", package_name);
+    info_println!("正在更新扩展包：{}", package_name);
 
     let package = archiver.get(package_name)?;
 
     let (package_specifier, old_version) = match package {
         StoredPackage::Legacy(legacy) => {
             warn_eprintln!(
-        "detected legacy package '{}' without source information, pulling from espanso hub.",
-        legacy.name
-      );
+                "检测到缺少来源信息的旧版扩展包 '{}'，正在从 Espanso Hub 拉取。",
+                legacy.name
+            );
             (
                 PackageSpecifier {
                     name: legacy.name,
@@ -103,12 +103,12 @@ fn perform_package_update(
     )
     .context("unable to obtain compatible package provider")?;
 
-    info_println!("using package provider: {}", package_provider.name());
+    info_println!("使用扩展包源：{}", package_provider.name());
 
     let new_package = package_provider.download(&package_specifier)?;
 
     if new_package.version() == old_version.unwrap_or_default() {
-        info_println!("already up to date!");
+        info_println!("已是最新版本！");
         return Ok(());
     }
 
@@ -123,7 +123,7 @@ fn perform_package_update(
         .context("unable to save package")?;
 
     info_println!(
-        "updated package '{}' to version: {}",
+        "已将扩展包 '{}' 更新至版本：{}",
         new_package.name(),
         new_package.version()
     );

@@ -1,34 +1,34 @@
-# espanso match file
+# Espanso 匹配规则文件
 
-# For a complete introduction, visit the official docs at: https://espanso.org/docs/
+# 完整使用说明请访问官方文档：https://espanso.org/docs/
 
-# You can use this file to define the base matches (aka snippets)
-# that will be available in every application when using espanso.
+# 你可以在此文件中定义全局生效的基础匹配规则（文本片段）。
 
-# Matches are substitution rules: when you type the "trigger" string
-# it gets replaced by the "replace" string.
+# 匹配规则即替换规则：当你输入 "trigger"（触发词）时，
+# 它会自动被替换为 "replace"（替换内容）。
+# 提示：给同一个 trigger 定义多条规则时，输入触发词会自动弹出候选选择框。
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
 
 matches:
-  # Simple text replacement
+  # 简单文本替换
   - trigger: ":espanso"
-    replace: "Hi there!"
+    replace: "你好，Espanso！"
 
-  # NOTE: espanso uses YAML to define matches, so pay attention to the indentation!
+  # 注意：Espanso 使用 YAML 格式定义规则，请务必注意缩进！
 
-  # But matches can also be dynamic:
+  # 规则还支持动态内容：
 
-  # Print the current date
+  # 输出当前日期
   - trigger: ":date"
     replace: "{{mydate}}"
     vars:
       - name: mydate
         type: date
         params:
-          format: "%m/%d/%Y"
+          format: "%Y-%m-%d"
 
-  # Print the output of a shell command
+  # 输出 Shell 命令执行结果
   - trigger: ":shell"
     replace: "{{output}}"
     vars:
@@ -37,4 +37,4 @@ matches:
         params:
           cmd: "echo 'Hello from your shell'"
 
-  # And much more! For more information, visit the docs: https://espanso.org/docs/
+  # 更多高级用法请访问官方文档：https://espanso.org/docs/

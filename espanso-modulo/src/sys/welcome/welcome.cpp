@@ -56,7 +56,7 @@ DerivedWelcomeFrame::DerivedWelcomeFrame(wxWindow *parent)
         this->tray_bitmap->SetBitmap(trayBitmap);
 #ifdef __WXOSX__
         this->tray_info_label->SetLabel(
-            "You should see the espanso icon on the status bar:");
+            wxString::FromUTF8("你应该能在顶部状态栏中看到 Espanso 图标："));
 #endif
     } else {
         this->tray_info_label->Hide();
@@ -65,7 +65,8 @@ DerivedWelcomeFrame::DerivedWelcomeFrame(wxWindow *parent)
     this->dont_show_checkbox->Hide();
 
     if (welcome_metadata->already_running) {
-        this->title_label->SetLabel("Espanso is already running!");
+        this->title_label->SetLabel(
+            wxString::FromUTF8("Espanso 已在运行中！"));
     }
 }
 

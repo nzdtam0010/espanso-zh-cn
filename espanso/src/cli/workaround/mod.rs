@@ -39,13 +39,13 @@ fn workaround_main(args: CliModuleArgs) -> i32 {
         {
             use crate::exit_code::WORKAROUND_FAILURE;
             if let Err(err) = secure_input::run_secure_input_workaround() {
-                error_eprintln!("secure-input workaround reported error: {}", err);
+                error_eprintln!("安全输入修复脚本执行出错：{}", err);
                 return WORKAROUND_FAILURE;
             }
         }
         #[cfg(not(target_os = "macos"))]
         {
-            error_eprintln!("secure-input workaround is only available on macOS");
+            error_eprintln!("安全输入（secure-input）修复工具仅在 macOS 上可用");
             return crate::exit_code::WORKAROUND_NOT_AVAILABLE;
         }
     }

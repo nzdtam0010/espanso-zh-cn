@@ -29,7 +29,7 @@ pub fn is_wrong_edition() -> (bool, DetectedOS) {
         Some("x11") if cfg!(feature = "wayland") => return (true, DetectedOS::X11),
         Some("wayland") if !cfg!(feature = "wayland") => return (true, DetectedOS::Wayland),
         None => {
-            warn_eprintln!("could not automatically determine the session type (X11/Wayland), so make sure you have the correct espanso version!");
+            warn_eprintln!("无法自动判断当前会话类型（X11/Wayland），请确认安装了对应的 Espanso 版本！");
         }
         _ => {}
     }

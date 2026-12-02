@@ -37,10 +37,10 @@ pub fn register() -> Result<()> {
     let service_file = get_service_file_path()?;
 
     if service_file.exists() {
-        warn_eprintln!("service file already exists, this operation will overwrite it");
+        warn_eprintln!("服务文件已存在，本次操作将覆盖原有文件");
     }
 
-    info_println!("creating service file in {:?}", service_file);
+    info_println!("正在创建服务文件：{:?}", service_file);
     let espanso_path = get_binary_path().expect("unable to get espanso executable path");
 
     let service_content = String::from(LINUX_SERVICE_CONTENT)
@@ -48,7 +48,7 @@ pub fn register() -> Result<()> {
 
     std::fs::write(service_file, service_content)?;
 
-    info_println!("enabling systemd service");
+    info_println!("正在启用 systemd 服务");
 
     match Command::new("systemctl")
         .args(["--user", "enable", LINUX_SERVICE_NAME])
@@ -84,7 +84,7 @@ pub fn unregister() -> Result<()> {
         return Err(UnregisterError::ServiceFileNotFound.into());
     }
 
-    info_println!("disabling espanso systemd service");
+    info_println!("正在禁用 Espanso systemd 服务");
 
     match Command::new("systemctl")
         .args(["--user", "disable", LINUX_SERVICE_NAME])
@@ -96,12 +96,12 @@ pub fn unregister() -> Result<()> {
             }
         }
         Err(err) => {
-            error_eprintln!("unable to call systemctl: {}", err);
+            error_eprintln!("无法调用 systemctl：{}", err);
             return Err(UnregisterError::SystemdCallFailed(err.into()).into());
         }
     }
 
-    info_println!("deleting espanso systemd entry");
+    info_println!("正在删除 Espanso systemd 服务文件");
     std::fs::remove_file(service_file)?;
 
     Ok(())
@@ -148,14 +148,12 @@ pub fn is_registered() -> bool {
                     if espanso_path.to_string_lossy() == path {
                         true
                     } else {
-                        error_eprintln!("Espanso is registered as a systemd service, but it points to another binary location:");
+                        error_eprintln!("Espanso 已注册为 systemd 服务，但指向了其他路径的可执行文件：");
                         error_eprintln!("");
                         error_eprintln!("  {}", path);
                         error_eprintln!("");
-                        error_eprintln!(
-                            "This could have been caused by an update that changed its location."
-                        );
-                        error_eprintln!("To solve the problem, please unregister and register espanso again with these commands:");
+                        error_eprintln!("这可能是更新后程序路径变化引起的。");
+                        error_eprintln!("如需解决，请运行以下命令重新注册 Espanso：");
                         error_eprintln!("");
                         error_eprintln!("  espanso service unregister && espanso service register");
                         error_eprintln!("");
@@ -189,37 +187,21 @@ pub fn start_service() -> Result<()> {
             return Err(StartError::SystemctlNonZeroExitCode.into());
         }
     } else {
-        error_eprintln!(
-            "Systemd was not found in this system, which means espanso can't run in managed mode"
-        );
-        error_eprintln!(
-            "You can run it in unmanaged mode with `espanso service start --unmanaged`"
-        );
+        error_eprintln!("当前系统未检测到 systemd，因此 Espanso 无法以托管服务模式运行");
+        error_eprintln!("你可以使用非托管模式运行：`espanso service start --unmanaged`");
         error_eprintln!("");
-        error_eprintln!(
-            "NOTE: unmanaged mode means espanso does not rely on the system service manager"
-        );
-        error_eprintln!(
-            "      to run, but as a result, you are in charge of starting/stopping espanso"
-        );
-        error_eprintln!("      when needed.");
+        error_eprintln!("提示：非托管模式不依赖系统服务管理器运行，");
+        error_eprintln!("      因此需要你自行按需启动或停止 Espanso。");
         return Err(StartError::SystemdNotFound.into());
     }
 
     if !is_registered() {
-        error_eprintln!("Unable to start espanso as a service as it's not been registered.");
-        error_eprintln!("You can either register it first with `espanso service register` or");
-        error_eprintln!(
-            "you can run it in unmanaged mode with `espanso service start --unmanaged`"
-        );
+        error_eprintln!("无法以服务方式启动 Espanso，因为它尚未注册。");
+        error_eprintln!("你可以先运行 `espanso service register` 进行注册，");
+        error_eprintln!("或使用非托管模式运行：`espanso service start --unmanaged`");
         error_eprintln!("");
-        error_eprintln!(
-            "NOTE: unmanaged mode means espanso does not rely on the system service manager"
-        );
-        error_eprintln!(
-            "      to run, but as a result, you are in charge of starting/stopping espanso"
-        );
-        error_eprintln!("      when needed.");
+        error_eprintln!("提示：非托管模式不依赖系统服务管理器运行，");
+        error_eprintln!("      因此需要你自行按需启动或停止 Espanso。");
         return Err(StartError::NotRegistered.into());
     }
 

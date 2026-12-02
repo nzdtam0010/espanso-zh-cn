@@ -140,7 +140,7 @@ FormFrame::FormFrame(const wxString &title, const wxPoint &pos,
         AddComponent(panel, vbox, meta);
     }
 
-    submit = new wxButton(panel, ID_Submit, "Submit");
+    submit = new wxButton(panel, ID_Submit, wxString::FromUTF8("提交"));
     vbox->Add(submit, 1, wxEXPAND | wxALL, PADDING);
 
     helpText =
@@ -327,9 +327,11 @@ void FormFrame::HandleMultilineFocus(wxFocusEvent &event) {
 
 void FormFrame::UpdateHelpText() {
     if (hasFocusedMultilineControl) {
-        helpText->SetLabel("(or press CTRL+Enter to submit, ESC to cancel)");
+        helpText->SetLabel(
+            wxString::FromUTF8("（或按 Ctrl+Enter 提交，按 Esc 取消）"));
     } else {
-        helpText->SetLabel("(or press Enter to submit, ESC to cancel)");
+        helpText->SetLabel(
+            wxString::FromUTF8("（或按 Enter 提交，按 Esc 取消）"));
     }
     this->SetClientSize(panel->GetBestSize());
 }

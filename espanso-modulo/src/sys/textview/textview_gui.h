@@ -38,7 +38,7 @@ class TextViewFrame : public wxFrame {
 
   public:
     TextViewFrame(wxWindow *parent, wxWindowID id = wxID_ANY,
-                  const wxString &title = wxT("TextView"),
+                  const wxString &title = wxString::FromUTF8("文本查看器"),
                   const wxPoint &pos = wxDefaultPosition,
                   const wxSize &size = wxSize(895, 545),
                   long style = wxDEFAULT_FRAME_STYLE | wxTAB_TRAVERSAL);

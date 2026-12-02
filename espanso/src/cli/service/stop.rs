@@ -51,9 +51,7 @@ pub fn terminate_worker(runtime_dir: &Path) -> Result<()> {
         return Ok(());
     }
 
-    warn_eprintln!(
-        "unable to gracefully terminate espanso (timed-out), trying to force the termination..."
-    );
+    warn_eprintln!("无法优雅停止 Espanso（超时），正在尝试强制结束进程...");
 
     forcefully_terminate_espanso();
 

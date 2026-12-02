@@ -92,33 +92,33 @@ fn main() {
     .version(VERSION)
     .long_version(VERSION)
     .author("Federico Terzi and the espanso contributors")
-    .about("A Privacy-first, Cross-platform Text Expander")
+    .about("隐私优先的跨平台文本扩展工具（简体中文版）")
     .arg(
       Arg::with_name("v")
         .short('v')
         .action(clap::ArgAction::Count)
-        .help("Sets the level of verbosity"),
+        .help("设置日志详细程度"),
     )
     .arg(
       Arg::with_name("config_dir")
         .long("config_dir")
         .takes_value(true)
         .hidden(true)
-        .help("Specify a custom path from which espanso should read the configuration"),
+        .help("指定 Espanso 读取配置的自定义目录路径"),
     )
     .arg(
       Arg::with_name("package_dir")
         .long("package_dir")
         .takes_value(true)
         .hidden(true)
-        .help("Specify a custom path for the espanso package directory"),
+        .help("指定 Espanso 扩展包目录的自定义路径"),
     )
     .arg(
       Arg::with_name("runtime_dir")
         .long("runtime_dir")
         .takes_value(true)
         .hidden(true)
-        .help("Specify a custom path for the espanso runtime directory"),
+        .help("指定 Espanso 运行时目录的自定义路径"),
     )
     .subcommand(
       SubCommand::with_name("env-path")
@@ -127,77 +127,77 @@ fn main() {
             .long("prompt")
             .required(false)
             .takes_value(false)
-            .help("macOS only:Prompt for permissions if the operation requires elevated privileges."),
+            .help("仅 macOS：需要提权操作时弹出权限提示。"),
         )
-        .subcommand(SubCommand::with_name("register").about("Add 'espanso' command to PATH"))
-        .subcommand(SubCommand::with_name("unregister").about("Remove 'espanso' command from PATH"))
-        .about("Add or remove the 'espanso' command from the PATH"),
+        .subcommand(SubCommand::with_name("register").about("将 'espanso' 命令添加到 PATH"))
+        .subcommand(SubCommand::with_name("unregister").about("从 PATH 中移除 'espanso' 命令"))
+        .about("向 PATH 添加或移除 'espanso' 命令"),
     )
     .subcommand(SubCommand::with_name("cmd")
-        .about("Send a command to the espanso daemon.")
+        .about("向 Espanso 守护进程发送控制命令。")
         .subcommand(SubCommand::with_name("enable")
-            .about("Enable expansions."))
+            .about("启用文本扩展。"))
         .subcommand(SubCommand::with_name("disable")
-            .about("Disable expansions."))
+            .about("禁用文本扩展。"))
         .subcommand(SubCommand::with_name("toggle")
-            .about("Enable/Disable expansions."))
+            .about("切换启用/禁用文本扩展。"))
         .subcommand(SubCommand::with_name("search")
-            .about("Open the Espanso's search bar."))
+            .about("打开 Espanso 搜索栏。"))
     )
     .subcommand(SubCommand::with_name("edit")
-        .about("Shortcut to open the default text editor to edit config files")
+        .about("快捷调用默认文本编辑器打开配置文件")
         .arg(Arg::with_name("target_file")
-            .help(r#"Defaults to "match/base.yml", it contains the relative path of the file you want to edit,
-such as 'config/default.yml' or 'match/base.yml'.
-For convenience, you can also specify the name directly and Espanso will figure out the path.
-For example, specifying 'email' is equivalent to 'match/email.yml'."#))
+            .help(r#"默认为 "match/base.yml"，支持填写相对路径，
+例如 'config/default.yml' 或 'match/base.yml'。
+也可以直接填写名称，Espanso 会自动定位路径，
+例如填写 'email' 等同于 'match/email.yml'。"#))
     )
     .subcommand(
       SubCommand::with_name("daemon")
         .setting(AppSettings::Hidden)
-        .about("Start the daemon without spawning a new process."),
+        .about("直接启动守护进程，不创建新进程。"),
     )
     .subcommand(SubCommand::with_name("launcher").setting(AppSettings::Hidden))
-    .subcommand(SubCommand::with_name("log").about("Print the daemon logs."))
+    .subcommand(SubCommand::with_name("log").about("输出守护进程日志。"))
     .subcommand(
       SubCommand::with_name("stats")
-        .about("Show expansion statistics")
+        .about("查看文本扩展使用统计")
         .arg(
           Arg::with_name("period")
             .long("period")
             .takes_value(true)
-            .help("Limit to period: today|week|month|year|all (default all)")
+            .help("统计周期：today|week|month|year|all（默认 all）")
         )
         .arg(
           Arg::with_name("count")
             .long("count")
             .takes_value(true)
-            .help("Top N triggers to show (default 10)")
+            .help("显示前 N 个常用触发词（默认 10）")
         )
         .arg(
           Arg::with_name("json")
             .long("json")
             .takes_value(false)
-            .help("Output as JSON")
+            .help("以 JSON 格式输出")
         )
         .arg(
           Arg::with_name("grep")
             .long("grep")
             .takes_value(true)
-            .help("Filter triggers by SQL LIKE pattern, e.g., :td%")
+            .help("按 SQL LIKE 模式筛选触发词，例如 :td%")
         )
         .subcommand(
           SubCommand::with_name("clear")
-            .about("Clear the stats database")
+            .about("清空统计数据库")
         )
         .subcommand(
           SubCommand::with_name("prune")
-            .about("Delete records older than N days")
+            .about("删除超过 N 天的历史记录")
             .arg(
               Arg::with_name("days")
                 .long("days")
                 .takes_value(true)
-                .help("Days to keep (default 180)")
+                .help("保留天数（默认 180）")
             )
         )
     )
@@ -206,59 +206,59 @@ For example, specifying 'email' is equivalent to 'match/email.yml'."#))
         .setting(AppSettings::Hidden)
         .subcommand(
           SubCommand::with_name("form")
-            .about("Display a customizable form")
+            .about("显示自定义表单窗口")
             .arg(
               Arg::with_name("input_file")
                 .short('i')
                 .takes_value(true)
-                .help("Input file or - for stdin"),
+                .help("输入文件路径，或使用 - 从标准输入读取"),
             )
             .arg(
               Arg::with_name("json")
                 .short('j')
                 .required(false)
                 .takes_value(false)
-                .help("Interpret the input data as JSON"),
+                .help("将输入数据解析为 JSON"),
             ),
         )
         .subcommand(
           SubCommand::with_name("search")
-            .about("Display a search box")
+            .about("显示搜索框")
             .arg(
               Arg::with_name("input_file")
                 .short('i')
                 .takes_value(true)
-                .help("Input file or - for stdin"),
+                .help("输入文件路径，或使用 - 从标准输入读取"),
             )
             .arg(
               Arg::with_name("json")
                 .short('j')
                 .required(false)
                 .takes_value(false)
-                .help("Interpret the input data as JSON"),
+                .help("将输入数据解析为 JSON"),
             ),
         )
         .subcommand(
           SubCommand::with_name("textview")
-            .about("Display a Text View")
+            .about("显示文本查看器")
             .arg(
               Arg::with_name("input_file")
                 .short('i')
                 .takes_value(true)
-                .help("Input file or - for stdin"),
+                .help("输入文件路径，或使用 - 从标准输入读取"),
             )
             .arg(
               Arg::with_name("title")
               .long("title")
                 .required(true)
                 .takes_value(true)
-                .help("Window title to display"),
+                .help("窗口显示的标题"),
             ),
         )
-        .subcommand(SubCommand::with_name("troubleshoot").about("Display the troubleshooting GUI"))
+        .subcommand(SubCommand::with_name("troubleshoot").about("显示故障排查界面"))
         .subcommand(
           SubCommand::with_name("welcome")
-            .about("Display the welcome screen")
+            .about("显示欢迎窗口")
             .arg(
               Arg::with_name("already-running")
                 .long("already-running")
@@ -268,112 +268,112 @@ For example, specifying 'email' is equivalent to 'match/email.yml'."#))
     )
     .subcommand(
       SubCommand::with_name("path")
-        .about("Prints all the espanso directory paths to easily locate configuration and matches.")
-        .subcommand(SubCommand::with_name("config").about("Print the current config folder path."))
+        .about("打印所有 Espanso 目录路径，便于定位配置文件和匹配规则。")
+        .subcommand(SubCommand::with_name("config").about("打印当前配置文件夹路径。"))
         .subcommand(
-          SubCommand::with_name("packages").about("Print the current packages folder path."),
+          SubCommand::with_name("packages").about("打印当前扩展包文件夹路径。"),
         )
         .subcommand(
           SubCommand::with_name("data")
-            .about("Print the current data folder path.")
+            .about("打印当前数据文件夹路径。")
             .setting(AppSettings::Hidden),
         ) // Legacy path
         .subcommand(
-          SubCommand::with_name("runtime").about("Print the current runtime folder path."),
+          SubCommand::with_name("runtime").about("打印当前运行时文件夹路径。"),
         )
         .subcommand(
-          SubCommand::with_name("default").about("Print the default configuration file path."),
+          SubCommand::with_name("default").about("打印默认配置文件路径。"),
         )
-        .subcommand(SubCommand::with_name("base").about("Print the default match file path.")),
+        .subcommand(SubCommand::with_name("base").about("打印默认匹配规则文件路径。")),
     )
     .subcommand(
       SubCommand::with_name("service")
-        .subcommand(SubCommand::with_name("register").about("Register espanso as a system service"))
+        .subcommand(SubCommand::with_name("register").about("将 Espanso 注册为系统服务"))
         .subcommand(
-          SubCommand::with_name("unregister").about("Unregister espanso from system services"),
+          SubCommand::with_name("unregister").about("从系统服务中取消注册 Espanso"),
         )
         .subcommand(
           SubCommand::with_name("check")
-            .about("Check if espanso is registered as a system service"),
+            .about("检查 Espanso 是否已注册为系统服务"),
         )
         .subcommand(SubCommand::with_name("start")
-        .about("Start espanso as a service")
+        .about("以服务方式启动 Espanso")
         .arg(
             Arg::with_name("unmanaged")
                 .long("unmanaged")
                 .required(false)
                 .takes_value(false)
-                .help("Run espanso as an unmanaged service (avoid system manager)"),
+                .help("以非托管模式运行 Espanso（不依赖系统服务管理器）"),
         ))
         .subcommand(SubCommand::with_name("restart")
-        .about("Restart the espanso service")
+        .about("重启 Espanso 服务")
         .arg(
             Arg::with_name("unmanaged")
                 .long("unmanaged")
                 .required(false)
                 .takes_value(false)
         ))
-        .subcommand(SubCommand::with_name("stop").about("Stop espanso service"))
+        .subcommand(SubCommand::with_name("stop").about("停止 Espanso 服务"))
         .subcommand(
-        SubCommand::with_name("status").about("Check if the espanso daemon is running or not."))
-        .about("A collection of commands to manage the Espanso service (for example, enabling auto-start on system boot)."),
+        SubCommand::with_name("status").about("检查 Espanso 守护进程是否正在运行。"))
+        .about("管理 Espanso 服务的命令集合（例如配置开机自启）。"),
     )
     .subcommand(SubCommand::with_name("match")
-        .about("List and execute matches from the CLI")
+        .about("通过命令行列出和执行匹配规则")
         .subcommand(SubCommand::with_name("list")
-            .about("Print matches to standard output")
+            .about("将匹配规则输出到标准输出")
             .arg(Arg::with_name("json")
                 .short('j')
                 .long("json")
-                .help("Output matches to the JSON format")
+                .help("以 JSON 格式输出匹配规则")
                 .required(false)
                 .takes_value(false)
             )
             .arg(Arg::with_name("onlytriggers")
                 .short('t')
                 .long("only-triggers")
-                .help("Print only triggers without replacement")
+                .help("仅输出触发词，不输出替换内容")
                 .required(false)
                 .takes_value(false)
             )
             .arg(Arg::with_name("preservenewlines")
                 .short('n')
                 .long("preserve-newlines")
-                .help("Preserve newlines when printing replacements. Does nothing when using JSON format.")
+                .help("输出替换内容时保留换行符（JSON 格式下无效）。")
                 .required(false)
                 .takes_value(false)
             )
             .arg(Arg::with_name("class")
                 .long("class")
-                .help("Only return matches that would be active with the given class. This is relevant if you want to list matches only active inside an app-specific config.")
+                .help("仅返回在指定窗口 class 下生效的匹配规则（适用于按应用配置）。")
                 .required(false)
                 .takes_value(true)
             )
             .arg(Arg::with_name("title")
                 .long("title")
-                .help("Only return matches that would be active with the given title. This is relevant if you want to list matches only active inside an app-specific config.")
+                .help("仅返回在指定窗口 title 下生效的匹配规则（适用于按应用配置）。")
                 .required(false)
                 .takes_value(true)
             )
             .arg(Arg::with_name("exec")
                 .long("exec")
-                .help("Only return matches that would be active with the given exec. This is relevant if you want to list matches only active inside an app-specific config.")
+                .help("仅返回在指定可执行文件 exec 下生效的匹配规则（适用于按应用配置）。")
                 .required(false)
                 .takes_value(true)
             )
         )
         .subcommand(SubCommand::with_name("exec")
-            .about("Triggers the expansion of a match")
+            .about("手动触发指定匹配规则的展开")
             .arg(Arg::with_name("trigger")
                 .short('t')
                 .long("trigger")
-                .help("The trigger of the match to be expanded")
+                .help("要展开的匹配规则触发词")
                 .required(false)
                 .takes_value(true)
             )
             .arg(Arg::with_name("arg")
                 .long("arg")
-                .help("Specify also an argument for the expansion, following the --arg 'name=value' format. You can specify multiple ones.")
+                .help("为展开传递参数，格式为 --arg 'name=value'，可多次指定。")
                 .required(false)
                 .takes_value(true)
                 .multiple(true)
@@ -383,79 +383,79 @@ For example, specifying 'email' is equivalent to 'match/email.yml'."#))
     )
     .subcommand(
       SubCommand::with_name("package")
-        .about("package-management commands")
+        .about("扩展包管理命令")
         .subcommand(
 SubCommand::with_name("install")
-    .about("Install a package")
+    .about("安装扩展包")
     .arg(
       Arg::with_name("external")
         .short('e')
         .long("external")
         .required(false)
         .takes_value(false)
-        .help("Allow installing packages from non-verified repositories."),
+        .help("允许从未经官方验证的外部仓库安装扩展包。"),
     )
-    .arg(Arg::with_name("package_name").help("Package name"))
+    .arg(Arg::with_name("package_name").help("扩展包名称"))
     .arg(
       Arg::with_name("version")
         .long("version")
         .required(false)
         .takes_value(true)
-        .help("Force a particular version to be installed instead of the latest available."),
+        .help("强制安装指定版本，而不是最新版本。"),
     )
     .arg(
       Arg::with_name("git")
         .long("git")
         .required(false)
         .takes_value(true)
-        .help("Git repository from which espanso should install the package."),
+        .help("指定安装扩展包的 Git 仓库地址。"),
     )
     .arg(
       Arg::with_name("git-branch")
         .long("git-branch")
         .required(false)
         .takes_value(true)
-        .help("Force espanso to search for the package on a specific git branch"),
+        .help("强制 Espanso 在指定的 Git 分支中查找扩展包"),
     )
     .arg(
       Arg::with_name("force")
         .long("force")
         .required(false)
         .takes_value(false)
-        .help("Overwrite the package if already installed"),
+        .help("如果扩展包已安装，强制覆盖"),
     )
     .arg(
       Arg::with_name("refresh-index")
         .long("refresh-index")
         .required(false)
         .takes_value(false)
-        .help("Request a fresh copy of the Espanso Hub package index instead of using the cached version.")
+        .help("重新拉取最新的 Espanso Hub 扩展包索引，而非使用本地缓存。")
     )
     .arg(
       Arg::with_name("use-native-git")
         .long("use-native-git")
         .required(false)
         .takes_value(false)
-        .help("If specified, espanso will use the 'git' command instead of trying direct methods."),
+        .help("强制使用系统 'git' 命令拉取扩展包。"),
     ))
         .subcommand(
           SubCommand::with_name("uninstall")
-        .about("Remove a package")
-        .arg(Arg::with_name("package_name").help("Package name")))
+        .about("卸载扩展包")
+        .arg(Arg::with_name("package_name").help("扩展包名称")))
         .subcommand(SubCommand::with_name("update").about(
-          "Update a package. If 'all' is passed as package name, attempts to update all packages.",
-        ).arg(Arg::with_name("package_name").help("Package name")))
+          "更新扩展包。传入 'all' 可尝试更新全部已安装的扩展包。",
+        ).arg(Arg::with_name("package_name").help("扩展包名称")))
         .subcommand(
-          SubCommand::with_name("list").about("List all installed packages"),
+          SubCommand::with_name("list").about("列出所有已安装的扩展包"),
         ),
     )
     .subcommand(
       SubCommand::with_name("workaround")
         .subcommand(
           SubCommand::with_name("secure-input")
-            .about("Attempt to disable secure input by automating the common steps."),
+            .about("自动执行常见步骤以尝试关闭安全输入（Secure Input）。"),
         )
-        .about("A collection of workarounds to solve some common problems."),
+        .about("用于解决常见问题的辅助修复工具集合。"),
     )
     .subcommand(
       SubCommand::with_name("worker")
@@ -500,7 +500,10 @@ SubCommand::with_name("install")
                 std::process::exit(0);
             }
             _ => {
-                println!("error: Found argument {processed_args:?} which wasn't expected, or isn't valid in this context. Error: {:#?}", err.kind);
+                println!(
+                    "错误：未知或无效的参数 {processed_args:?}。错误类型：{:#?}",
+                    err.kind
+                );
                 clap_instance.print_help().expect("unable to print help");
                 std::process::exit(1);
             }
@@ -664,7 +667,10 @@ fn get_path_override(matches: &ArgMatches, argument: &str, env_var: &str) -> Opt
         if path.is_dir() {
             Some(path)
         } else {
-            error_eprintln!("{} argument was specified, but it doesn't point to a valid directory. Make sure to create it first.", argument);
+            error_eprintln!(
+                "已指定参数 {}，但它未指向有效的目录，请先创建该目录。",
+                argument
+            );
             std::process::exit(1);
         }
     } else if let Ok(path) = std::env::var(env_var) {
@@ -672,7 +678,10 @@ fn get_path_override(matches: &ArgMatches, argument: &str, env_var: &str) -> Opt
         if path.is_dir() {
             Some(path)
         } else {
-            error_eprintln!("{} env variable was specified, but it doesn't point to a valid directory. Make sure to create it first.", env_var);
+            error_eprintln!(
+                "已设置环境变量 {}，但它未指向有效的目录，请先创建该目录。",
+                env_var
+            );
             std::process::exit(1);
         }
     } else {

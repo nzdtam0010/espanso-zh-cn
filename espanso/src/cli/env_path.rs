@@ -40,20 +40,18 @@ fn env_path_main(args: CliModuleArgs) -> i32 {
 
     if cli_args.subcommand_matches("register").is_some() {
         if let Err(error) = crate::path::add_espanso_to_path(elevated_priviledge_prompt) {
-            error_print_and_log(&format!(
-                "Unable to add 'espanso' command to PATH: {error:?}"
-            ));
+            error_print_and_log(&format!("无法将 'espanso' 命令添加到 PATH：{error:?}"));
             return ADD_TO_PATH_FAILURE;
         }
     } else if cli_args.subcommand_matches("unregister").is_some() {
         if let Err(error) = crate::path::remove_espanso_from_path(elevated_priviledge_prompt) {
-            error_print_and_log(&format!(
-                "Unable to remove 'espanso' command from PATH: {error:?}"
-            ));
+            error_print_and_log(&format!("无法从 PATH 中移除 'espanso' 命令：{error:?}"));
             return ADD_TO_PATH_FAILURE;
         }
     } else {
-        eprintln!("Please specify a subcommand, either `espanso env-path register` to add the 'espanso' command or `espanso env-path unregister` to remove it");
+        eprintln!(
+            "请指定子命令：`espanso env-path register`（添加命令）或 `espanso env-path unregister`（移除命令）"
+        );
         return ADD_TO_PATH_FAILURE;
     }
 

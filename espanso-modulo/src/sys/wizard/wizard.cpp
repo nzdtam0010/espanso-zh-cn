@@ -122,8 +122,9 @@ DerivedFrame::DerivedFrame(wxWindow *parent) : WizardFrame(parent) {
         this->welcome_image->SetBitmap(welcomeBitmap);
     }
 
-    this->welcome_version_text->SetLabel(
-        wxString::Format("( version %s )", wizard_metadata->version));
+    this->welcome_version_text->SetLabel(wxString::Format(
+        wxString::FromUTF8("（版本 %s）"),
+        wxString::FromUTF8(wizard_metadata->version)));
 
     // Accessiblity images
 
@@ -190,23 +191,23 @@ void DerivedFrame::migrate_button_clicked(wxCommandEvent &event) {
             this->navigate_to_next_page_or_close();
         } else if (result == MIGRATE_RESULT_CLEAN_FAILURE) {
             wxMessageBox(
-                wxT("An error occurred during the migration, but your old "
-                    "files were not modified.\n\nPlease run 'espanso log' in a "
-                    "terminal for more information."),
-                wxT("Migration error"), wxICON_ERROR);
+                wxString::FromUTF8(
+                    "迁移过程中发生错误，但你的旧配置文件未被修改。\n\n"
+                    "请在终端运行 'espanso log' 查看详细信息。"),
+                wxString::FromUTF8("迁移错误"), wxICON_ERROR);
         } else if (result == MIGRATE_RESULT_DIRTY_FAILURE) {
             wxMessageBox(
-                wxT("An error occurred during the migration and espanso "
-                    "couldn't complete the process. Some configuration files "
-                    "might be missing, but you'll find the backup in the "
-                    "Documents folder.\n\nPlease run 'espanso log' in a "
-                    "terminal for more information."),
-                wxT("Migration error"), wxICON_ERROR);
+                wxString::FromUTF8(
+                    "迁移过程中发生错误，Espanso 未能完成迁移。部分配置文件可能"
+                    "已缺失，但你可以在“文档”文件夹中找到备份。\n\n"
+                    "请在终端运行 'espanso log' 查看详细信息。"),
+                wxString::FromUTF8("迁移错误"), wxICON_ERROR);
         } else if (result == MIGRATE_RESULT_UNKNOWN_FAILURE) {
             wxMessageBox(
-                wxT("An error occurred during the migration.\n\nPlease run "
-                    "'espanso log' in a terminal for more information."),
-                wxT("Migration error"), wxICON_ERROR);
+                wxString::FromUTF8(
+                    "迁移过程中发生错误。\n\n"
+                    "请在终端运行 'espanso log' 查看详细信息。"),
+                wxString::FromUTF8("迁移错误"), wxICON_ERROR);
         }
     }
 }
@@ -229,14 +230,14 @@ void DerivedFrame::auto_start_continue_clicked(wxCommandEvent &event) {
             } else {
                 wxMessageDialog *dialog = new wxMessageDialog(
                     this,
-                    "An error occurred while registering Espanso as a service, "
-                    "please check the logs for more information.\nDo you want "
-                    "to retry? You can always configure this option later",
-                    "Operation failed",
+                    wxString::FromUTF8(
+                        "将 Espanso 注册为系统服务时发生错误，请查看日志了解详情。\n"
+                        "是否重试？你也可以稍后再配置此选项。"),
+                    wxString::FromUTF8("操作失败"),
                     wxCENTER | wxOK_DEFAULT | wxOK | wxCANCEL |
                         wxICON_EXCLAMATION);
 
-                dialog->SetOKLabel("Retry");
+                dialog->SetOKLabel(wxString::FromUTF8("重试"));
 
                 int prompt_result = dialog->ShowModal();
                 if (prompt_result == wxID_CANCEL) {
@@ -263,15 +264,14 @@ void DerivedFrame::add_path_continue_clicked(wxCommandEvent &event) {
             } else {
                 wxMessageDialog *dialog = new wxMessageDialog(
                     this,
-                    "An error occurred while registering the 'espanso' command "
-                    "to the PATH, please check the logs for more "
-                    "information.\nDo you want to retry? You can always add "
-                    "espanso to the PATH later",
-                    "Operation failed",
+                    wxString::FromUTF8(
+                        "将 'espanso' 命令注册到 PATH 环境变量时发生错误，请查看日志了解详情。\n"
+                        "是否重试？你也可以稍后再将其添加到 PATH。"),
+                    wxString::FromUTF8("操作失败"),
                     wxCENTER | wxOK_DEFAULT | wxOK | wxCANCEL |
                         wxICON_EXCLAMATION);
 
-                dialog->SetOKLabel("Retry");
+                dialog->SetOKLabel(wxString::FromUTF8("重试"));
 
                 int prompt_result = dialog->ShowModal();
                 if (prompt_result == wxID_CANCEL) {

@@ -53,12 +53,12 @@ fn cmd_main(args: CliModuleArgs) -> i32 {
     } else if let Some(subcommand_matches) = cli_args.subcommand_matches("search") {
         IPCEvent::OpenConfigFolder
     } else {
-        eprintln!("unknown command, please run `espanso cmd --help` to see a list of valid ones.");
+        eprintln!("未知命令，请运行 `espanso cmd --help` 查看可用命令列表。");
         return 1;
     };
 
     if let Err(error) = send_event_to_worker(&paths.runtime, event) {
-        eprintln!("unable to send command, error: {error:?}");
+        eprintln!("无法发送命令，错误：{error:?}");
         return 2;
     }
 
@@ -67,7 +67,7 @@ fn cmd_main(args: CliModuleArgs) -> i32 {
 
 fn send_event_to_worker(runtime_path: &Path, event: IPCEvent) -> Result<()> {
     if acquire_worker_lock(runtime_path).is_some() {
-        bail!("Worker process is not running, please start Espanso first.")
+        bail!("Espanso 工作进程未运行，请先启动 Espanso。")
     }
 
     let mut client = create_ipc_client_to_worker(runtime_path)?;

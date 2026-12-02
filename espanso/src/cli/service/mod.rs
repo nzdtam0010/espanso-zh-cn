@@ -74,21 +74,21 @@ fn service_main(args: CliModuleArgs) -> i32 {
 
     if cli_args.subcommand_matches("register").is_some() {
         if let Err(err) = register() {
-            error_eprintln!("unable to register service: {}", err);
+            error_eprintln!("无法注册服务：{}", err);
             return SERVICE_FAILURE;
         }
-        info_println!("service registered correctly!");
+        info_println!("服务注册成功！");
     } else if cli_args.subcommand_matches("unregister").is_some() {
         if let Err(err) = unregister() {
-            error_eprintln!("unable to unregister service: {}", err);
+            error_eprintln!("无法取消注册服务：{}", err);
             return SERVICE_FAILURE;
         }
-        info_println!("service unregistered correctly!");
+        info_println!("服务已取消注册！");
     } else if cli_args.subcommand_matches("check").is_some() {
         if is_registered() {
-            info_println!("registered as a service");
+            info_println!("已注册为系统服务");
         } else {
-            error_eprintln!("not registered as a service");
+            error_eprintln!("尚未注册为系统服务");
             return SERVICE_NOT_REGISTERED;
         }
     } else if let Some(sub_args) = cli_args.subcommand_matches("start") {
@@ -102,7 +102,7 @@ fn service_main(args: CliModuleArgs) -> i32 {
         std::thread::sleep(std::time::Duration::from_millis(300));
         return start_main(&paths, &paths_overrides, sub_args);
     } else {
-        eprintln!("Invalid usage, please run `espanso service --help` for more information.");
+        eprintln!("用法无效，请运行 `espanso service --help` 查看说明。");
     }
 
     SERVICE_SUCCESS
@@ -111,7 +111,7 @@ fn service_main(args: CliModuleArgs) -> i32 {
 fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatches) -> i32 {
     let lock_file = acquire_worker_lock(&paths.runtime);
     if lock_file.is_none() {
-        error_eprintln!("espanso is already running!");
+        error_eprintln!("Espanso 已在运行中！");
         return SERVICE_ALREADY_RUNNING;
     }
     drop(lock_file);
@@ -121,7 +121,7 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
         #[cfg(unix)]
         {
             if let Err(err) = fork_daemon(_paths_overrides) {
-                error_eprintln!("unable to start service (unmanaged): {}", err);
+                error_eprintln!("无法启动服务（非托管模式）：{}", err);
                 return SERVICE_FAILURE;
             }
         }
@@ -132,7 +132,7 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
     } else {
         // Managed service
         if let Err(err) = start_service() {
-            error_eprintln!("unable to start service: {}", err);
+            error_eprintln!("无法启动服务：{}", err);
             return SERVICE_FAILURE;
         }
     }
@@ -141,7 +141,7 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
     while now.elapsed() < std::time::Duration::from_secs(5) {
         let lock_file = acquire_worker_lock(&paths.runtime);
         if lock_file.is_none() {
-            info_println!("espanso started correctly!");
+            info_println!("Espanso 启动成功！");
             return SERVICE_SUCCESS;
         }
         drop(lock_file);
@@ -149,14 +149,10 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
         std::thread::sleep(std::time::Duration::from_millis(200));
     }
 
-    error_eprintln!("unable to start service: timed out");
+    error_eprintln!("无法启动服务：超时");
 
-    error_eprintln!(
-    "Hint: sometimes this happens because another Espanso process is left running for some reason."
-  );
-    error_eprintln!(
-    "      Please try running 'espanso restart' or manually killing all Espanso processes, then try again."
-  );
+    error_eprintln!("提示：有时这是因为仍有残留的 Espanso 进程在后台运行。");
+    error_eprintln!("      请尝试运行 'espanso restart' 或手动结束所有 Espanso 进程后重试。");
 
     SERVICE_TIMED_OUT
 }
@@ -164,13 +160,13 @@ fn start_main(paths: &Paths, _paths_overrides: &PathsOverrides, args: &ArgMatche
 fn stop_main(paths: &Paths) -> i32 {
     let lock_file = acquire_worker_lock(&paths.runtime);
     if lock_file.is_some() {
-        error_eprintln!("espanso is not running!");
+        error_eprintln!("Espanso 未在运行！");
         return SERVICE_NOT_RUNNING;
     }
     drop(lock_file);
 
     if let Err(err) = stop::terminate_worker(&paths.runtime) {
-        error_eprintln!("unable to stop espanso: {}", err);
+        error_eprintln!("无法停止 Espanso：{}", err);
         return SERVICE_FAILURE;
     }
 
@@ -180,11 +176,11 @@ fn stop_main(paths: &Paths) -> i32 {
 fn status_main(paths: &Paths) -> i32 {
     let lock_file = acquire_worker_lock(&paths.runtime);
     if lock_file.is_some() {
-        error_eprintln!("espanso is not running");
+        error_eprintln!("Espanso 未在运行");
         return SERVICE_NOT_RUNNING;
     }
     drop(lock_file);
 
-    info_println!("espanso is running");
+    info_println!("Espanso 正在运行");
     SERVICE_SUCCESS
 }

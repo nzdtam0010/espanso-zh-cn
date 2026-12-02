@@ -1,6 +1,7 @@
 [Desktop Entry]
 Name=Espanso
 Comment=Cross-platform Text Expander written in Rust
+Comment[zh_CN]=基于 Rust 编写的跨平台文本扩展工具
 Exec=espanso launcher
 Icon=espanso
 Type=Application

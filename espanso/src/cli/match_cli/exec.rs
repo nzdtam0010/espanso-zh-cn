@@ -34,11 +34,11 @@ pub fn exec_main(cli_args: &ArgMatches, paths: &Paths) -> Result<()> {
     let args = cli_args.values_of("arg");
 
     if trigger.is_none() || trigger.is_some_and(str::is_empty) {
-        bail!("You need to specify the --trigger 'trigger' option. Run `espanso match exec --help` for more information.");
+        bail!("请通过 --trigger '触发词' 参数指定触发词。运行 `espanso match exec --help` 查看帮助。");
     }
 
     if acquire_worker_lock(&paths.runtime).is_some() {
-        bail!("Worker process is not running, please start Espanso first.")
+        bail!("Espanso 工作进程未运行，请先启动 Espanso。")
     }
 
     let mut client = create_ipc_client_to_worker(&paths.runtime)?;
@@ -46,13 +46,13 @@ pub fn exec_main(cli_args: &ArgMatches, paths: &Paths) -> Result<()> {
     let mut match_args = HashMap::new();
     if let Some(args) = args {
         args.for_each(|arg| {
-      let tokens = arg.split_once('=');
-      if let Some((key, value)) = tokens {
-        match_args.insert(key.to_string(), value.to_string());
-      } else {
-        eprintln!("invalid format for argument '{arg}', you should follow the 'name=value' format");
-      }
-    });
+            let tokens = arg.split_once('=');
+            if let Some((key, value)) = tokens {
+                match_args.insert(key.to_string(), value.to_string());
+            } else {
+                eprintln!("参数 '{arg}' 格式无效，请使用 'name=value' 格式");
+            }
+        });
     }
 
     client

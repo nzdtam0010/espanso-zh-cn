@@ -53,27 +53,27 @@ fn package_main(args: CliModuleArgs) -> i32 {
 
     if let Some(sub_matches) = cli_args.subcommand_matches("install") {
         if let Err(err) = install::install_package(&paths, sub_matches) {
-            error_eprintln!("unable to install package: {:?}", err);
+            error_eprintln!("无法安装扩展包：{:?}", err);
             return PACKAGE_INSTALL_FAILED;
         }
     } else if let Some(sub_matches) = cli_args.subcommand_matches("uninstall") {
         if let Err(err) = uninstall::uninstall_package(&paths, sub_matches) {
-            error_eprintln!("unable to uninstall package: {:?}", err);
+            error_eprintln!("无法卸载扩展包：{:?}", err);
             return PACKAGE_UNINSTALL_FAILED;
         }
     } else if let Some(sub_matches) = cli_args.subcommand_matches("list") {
         if let Err(err) = list::list_packages(&paths, sub_matches) {
-            error_eprintln!("unable to list packages: {:?}", err);
+            error_eprintln!("无法列出扩展包：{:?}", err);
             return PACKAGE_LIST_FAILED;
         }
     } else if let Some(sub_matches) = cli_args.subcommand_matches("update") {
         match update::update_package(&paths, sub_matches) {
             Ok(update::UpdateResults::PartialFailure) => {
-                error_eprintln!("some packages were updated, but not all of them. Check the previous log for more information");
+                error_eprintln!("部分扩展包更新成功，但并非全部成功，请查看上方日志了解详情");
                 return PACKAGE_UPDATE_PARTIAL_FAILURE;
             }
             Err(err) => {
-                error_eprintln!("unable to update package: {:?}", err);
+                error_eprintln!("无法更新扩展包：{:?}", err);
                 return PACKAGE_UPDATE_FAILED;
             }
             _ => {}

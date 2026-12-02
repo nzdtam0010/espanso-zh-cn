@@ -31,21 +31,21 @@ pub fn list_packages(paths: &Paths, _: &ArgMatches) -> Result<()> {
     let packages = archiver.list().context("unable to list packages")?;
 
     if packages.is_empty() {
-        info_println!("No packages found!");
+        info_println!("未找到已安装的扩展包！");
         return Ok(());
     }
 
-    info_println!("Installed packages:");
+    info_println!("已安装的扩展包：");
     info_println!("");
 
     for package in packages {
         match package {
             StoredPackage::Legacy(legacy) => {
-                info_println!("- {} (legacy)", legacy.name);
+                info_println!("- {}（旧版）", legacy.name);
             }
             StoredPackage::Modern(package) => {
                 info_println!(
-                    "- {} - version: {} ({})",
+                    "- {} - 版本：{}（{}）",
                     package.manifest.name,
                     package.manifest.version,
                     package.source

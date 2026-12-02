@@ -35,10 +35,10 @@ pub fn register() -> Result<()> {
     prevent_running_as_root_on_macos();
 
     if crate::cli::util::is_subject_to_app_translocation_on_macos() {
-        error_eprintln!("Unable to register Espanso as service, please move the Espanso.app bundle inside the /Applications directory to proceed.");
         error_eprintln!(
-            "For more information, please see: https://github.com/espanso/espanso/issues/844"
+            "无法将 Espanso 注册为服务，请先将 Espanso.app 移动到 /Applications 目录中再重试。"
         );
+        error_eprintln!("更多信息请访问：https://github.com/espanso/espanso/issues/844");
         bail!("macOS activated app-translocation on Espanso");
     }
 
@@ -143,13 +143,12 @@ pub fn is_registered() -> bool {
 
 pub fn start_service() -> Result<()> {
     if !is_registered() {
-        eprintln!("Unable to start espanso as a service as it's not been registered.");
-        eprintln!("You can either register it first with `espanso service register` or");
-        eprintln!("you can run it in unmanaged mode with `espanso service start --unmanaged`");
+        eprintln!("无法以服务方式启动 Espanso，因为它尚未注册。");
+        eprintln!("你可以先运行 `espanso service register` 进行注册，");
+        eprintln!("或使用非托管模式运行：`espanso service start --unmanaged`");
         eprintln!();
-        eprintln!("NOTE: unmanaged mode means espanso does not rely on the system service manager");
-        eprintln!("      to run, but as a result, you are in charge of starting/stopping espanso");
-        eprintln!("      when needed.");
+        eprintln!("提示：非托管模式不依赖系统服务管理器运行，");
+        eprintln!("      因此需要你自行按需启动或停止 Espanso。");
         return Err(StartError::NotRegistered.into());
     }
 

@@ -1,1 +1,1 @@
-display alert "Secure input successfully disabled!" buttons {"Great!"}
+display alert "安全输入（Secure Input）已成功关闭！" buttons {"太棒了！"}

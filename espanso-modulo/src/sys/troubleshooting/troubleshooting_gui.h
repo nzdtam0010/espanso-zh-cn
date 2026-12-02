@@ -47,7 +47,7 @@ class TroubleshootingFrame : public wxFrame {
 
   public:
     TroubleshootingFrame(wxWindow *parent, wxWindowID id = wxID_ANY,
-                         const wxString &title = wxT("Troubleshooting"),
+                         const wxString &title = wxString::FromUTF8("故障排查"),
                          const wxPoint &pos = wxDefaultPosition,
                          const wxSize &size = wxSize(841, 544),
                          long style = wxDEFAULT_FRAME_STYLE | wxTAB_TRAVERSAL);

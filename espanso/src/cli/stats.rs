@@ -45,11 +45,11 @@ fn stats_main(args: CliModuleArgs) -> i32 {
     if let Some(_t) = cli_args.subcommand_matches("clear") {
         match clear_db_in(&paths.config) {
             Ok(()) => {
-                println!("Database cleared.");
+                println!("统计数据库已清空。");
                 return 0;
             }
             Err(e) => {
-                eprintln!("Error clearing DB: {}", e);
+                eprintln!("清空统计数据库失败：{}", e);
                 return 1;
             }
         }
@@ -60,23 +60,23 @@ fn stats_main(args: CliModuleArgs) -> i32 {
             .and_then(|s| s.parse().ok())
             .unwrap_or(180);
         if days <= 0 {
-            eprintln!("Error: days must be positive");
+            eprintln!("错误：保留天数必须大于 0");
             return 1;
         }
         match prune_db_in(&paths.config, days) {
             Ok(()) => {
-                println!("Pruned records older than {} days.", days);
+                println!("已清理超过 {} 天的历史记录。", days);
                 return 0;
             }
             Err(e) => {
-                eprintln!("Error pruning DB: {}", e);
+                eprintln!("清理统计数据库失败：{}", e);
                 return 1;
             }
         }
     }
 
     if let Err(err) = stats_main_impl(&cli_args, &paths.config) {
-        eprintln!("Error: {}", err);
+        eprintln!("错误：{}", err);
         return 1;
     }
     0
@@ -85,7 +85,7 @@ fn stats_main(args: CliModuleArgs) -> i32 {
 fn stats_main_impl(matches: &clap::ArgMatches, base_dir: &Path) -> Result<()> {
     let db_path = get_stats_db_path_in(base_dir)?;
     if !db_path.exists() {
-        println!("No statistics recorded yet.");
+        println!("暂无统计记录。");
         return Ok(());
     }
 
@@ -110,9 +110,9 @@ fn display_stats(conn: &Connection, period: &str, count: usize, grep: Option<&st
     let time_filter = time_filter(period);
     let (total, unique) = query_totals(conn, time_filter, grep)?;
 
-    println!("\nMost used triggers ({}):", period);
+    println!("\n最常用触发词（{}）：", period);
     println!("┌─────────────────────┬───────┐");
-    println!("│ Trigger             │ Count │");
+    println!("│ 触发词              │ 次数  │");
     println!("├─────────────────────┼───────┤");
 
     for (trigger, cnt) in query_top(conn, time_filter, grep, count)? {
@@ -121,8 +121,8 @@ fn display_stats(conn: &Connection, period: &str, count: usize, grep: Option<&st
     }
 
     println!("└─────────────────────┴───────┘");
-    println!("\nTotal: {} expansions", total);
-    println!("Unique: {} triggers", unique);
+    println!("\n总计：{} 次展开", total);
+    println!("不重复触发词：{} 个", unique);
     Ok(())
 }
 

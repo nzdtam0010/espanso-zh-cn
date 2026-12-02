@@ -39,7 +39,7 @@ const SUCCESS_DIALOG_SCRIPT: &str =
 
 pub fn run_secure_input_workaround() -> Result<()> {
     if espanso_mac_utils::get_secure_input_pid().is_none() {
-        println!("secure input is not active, no workaround needed");
+        println!("当前未开启安全输入，无需修复");
         return Ok(());
     }
 
@@ -50,25 +50,23 @@ pub fn run_secure_input_workaround() -> Result<()> {
 
 fn execute_secure_input_workaround() -> Result<()> {
     println!(
-        "Secure input is enabled. Our guess is that it was activated by '{}',",
+        "检测到安全输入已开启，推测是由 '{}' 触发的，",
         espanso_mac_utils::get_secure_input_application()
             .map(|entry| entry.0)
             .unwrap_or_default()
     );
-    println!("so restarting that application could solve the problem.");
+    println!("重启该应用通常可以解决此问题。");
     println!();
-    println!("Unfortunately, that guess might be wrong if SecureInput was activated by");
-    println!("the application while in the background.");
+    println!("注意：如果安全输入是由后台应用触发的，上述推测可能不准确。");
     println!();
-    println!("This workaround will attempt to execute a series of known actions that often");
-    println!("help in disabling secure input.");
+    println!("此修复工具将尝试执行一系列常见操作以关闭安全输入。");
 
     let running_apps = get_running_apps()?;
 
     if running_apps.contains("com.google.Chrome") {
-        println!("-> Running chrome defocusing workaround");
+        println!("-> 正在尝试取消 Chrome 窗口焦点");
         if let Err(err) = run_apple_script(BLUR_CHROME_WINDOWS_SCRIPT) {
-            eprintln!("unable to run chrome defocusing workaround: {err}");
+            eprintln!("无法执行 Chrome 焦点修复：{err}");
         }
 
         if espanso_mac_utils::get_secure_input_pid().is_none() {
@@ -77,9 +75,9 @@ fn execute_secure_input_workaround() -> Result<()> {
     }
 
     if running_apps.contains("com.bitwarden.desktop") {
-        println!("-> Focusing/Defocusing on Bitwarden");
+        println!("-> 正在尝试切换 Bitwarden 窗口焦点");
         if let Err(err) = run_apple_script(FOCUS_BITWARDEN_SCRIPT) {
-            eprintln!("unable to run bitwarden defocusing workaround: {err}");
+            eprintln!("无法执行 Bitwarden 焦点修复：{err}");
         }
 
         if espanso_mac_utils::get_secure_input_pid().is_none() {

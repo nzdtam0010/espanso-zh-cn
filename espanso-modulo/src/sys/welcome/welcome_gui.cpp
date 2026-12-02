@@ -23,8 +23,9 @@ WelcomeFrame::WelcomeFrame(wxWindow *parent, wxWindowID id,
 
     bSizer1->Add(0, 10, 0, wxEXPAND, 5);
 
-    title_label = new wxStaticText(this, wxID_ANY, wxT("Espanso is running!"),
-                                   wxDefaultPosition, wxDefaultSize, 0);
+    title_label = new wxStaticText(
+        this, wxID_ANY, wxString::FromUTF8("Espanso 正在运行！"),
+        wxDefaultPosition, wxDefaultSize, 0);
     title_label->Wrap(-1);
     title_label->SetFont(wxFont(20, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
                                 wxFONTWEIGHT_BOLD, false, wxEmptyString));
@@ -32,7 +33,8 @@ WelcomeFrame::WelcomeFrame(wxWindow *parent, wxWindowID id,
     bSizer1->Add(title_label, 0, wxALIGN_CENTER | wxALL, 10);
 
     tray_info_label = new wxStaticText(
-        this, wxID_ANY, wxT("You should now see its icon on the tray bar:"),
+        this, wxID_ANY,
+        wxString::FromUTF8("现在你应该能在系统托盘栏中看到它的图标："),
         wxDefaultPosition, wxDefaultSize, 0);
     tray_info_label->Wrap(-1);
     bSizer1->Add(tray_info_label, 0, wxALIGN_CENTER | wxALL, 10);
@@ -44,7 +46,8 @@ WelcomeFrame::WelcomeFrame(wxWindow *parent, wxWindowID id,
     bSizer1->Add(0, 10, 0, 0, 10);
 
     test_label = new wxStaticText(
-        this, wxID_ANY, wxT("Try typing \":espanso\" below (without quotes)"),
+        this, wxID_ANY,
+        wxString::FromUTF8("试试在下方输入 \":espanso\"（不含引号）"),
         wxDefaultPosition, wxDefaultSize, 0);
     test_label->Wrap(-1);
     bSizer1->Add(test_label, 0, wxALIGN_CENTER | wxALL, 10);
@@ -58,7 +61,7 @@ WelcomeFrame::WelcomeFrame(wxWindow *parent, wxWindowID id,
 
     doc_label = new wxStaticText(
         this, wxID_ANY,
-        wxT("Do you want to know more? Visit the documentation:"),
+        wxString::FromUTF8("想了解更多用法？请访问官方文档："),
         wxDefaultPosition, wxDefaultSize, 0);
     doc_label->Wrap(-1);
     bSizer1->Add(doc_label, 0, wxALIGN_CENTER | wxALL, 10);
@@ -75,14 +78,15 @@ WelcomeFrame::WelcomeFrame(wxWindow *parent, wxWindowID id,
     bSizer2 = new wxBoxSizer(wxHORIZONTAL);
 
     dont_show_checkbox =
-        new wxCheckBox(this, wxID_ANY, wxT("Don't show this again"),
+        new wxCheckBox(this, wxID_ANY, wxString::FromUTF8("不再显示此窗口"),
                        wxDefaultPosition, wxDefaultSize, 0);
     bSizer2->Add(dont_show_checkbox, 0, wxALIGN_CENTER_VERTICAL | wxALL, 10);
 
     bSizer2->Add(0, 0, 1, wxEXPAND, 5);
 
-    got_it_btn = new wxButton(this, wxID_ANY, wxT("Got it!"), wxDefaultPosition,
-                              wxDefaultSize, 0);
+    got_it_btn =
+        new wxButton(this, wxID_ANY, wxString::FromUTF8("知道了！"),
+                     wxDefaultPosition, wxDefaultSize, 0);
 
     got_it_btn->SetDefault();
     bSizer2->Add(got_it_btn, 0, wxALIGN_CENTER_VERTICAL | wxALL, 10);

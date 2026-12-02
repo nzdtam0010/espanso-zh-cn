@@ -28,7 +28,7 @@ use super::BuiltInMatch;
 pub fn create_match_paste_active_config_info() -> BuiltInMatch {
     BuiltInMatch {
         id: generate_next_builtin_id(),
-        label: "Paste active config information",
+        label: "粘贴当前生效的配置信息",
         triggers: vec!["#pacfg#".to_string()],
         action: |context| {
             let dump = context.get_active_config().pretty_dump();
@@ -45,7 +45,7 @@ pub fn create_match_paste_active_config_info() -> BuiltInMatch {
 pub fn create_match_paste_active_app_info() -> BuiltInMatch {
     BuiltInMatch {
         id: generate_next_builtin_id(),
-        label: "Paste active application information (detect)",
+        label: "粘贴当前活动窗口信息（检测）",
         triggers: vec!["#pdetect#".to_string()],
         action: |context| {
             let info = context.get_active_app_info();
@@ -69,14 +69,14 @@ pub fn create_match_paste_active_app_info() -> BuiltInMatch {
 pub fn create_match_show_active_config_info() -> BuiltInMatch {
     BuiltInMatch {
         id: generate_next_builtin_id(),
-        label: "Show active config information",
+        label: "查看当前生效的配置信息",
         triggers: vec!["#acfg#".to_string()],
         action: |context| {
             let dump = context.get_active_config().pretty_dump();
 
             EventType::ShowText(ShowTextEvent {
                 text: dump,
-                title: "Active configuration".to_string(),
+                title: "当前生效的配置".to_string(),
             })
         },
         ..Default::default()
@@ -86,7 +86,7 @@ pub fn create_match_show_active_config_info() -> BuiltInMatch {
 pub fn create_match_show_active_app_info() -> BuiltInMatch {
     BuiltInMatch {
         id: generate_next_builtin_id(),
-        label: "Show active application information (detect)",
+        label: "查看当前活动窗口信息（检测）",
         triggers: vec!["#detect#".to_string()],
         action: |context| {
             let info = context.get_active_app_info();
@@ -100,7 +100,7 @@ pub fn create_match_show_active_app_info() -> BuiltInMatch {
 
             EventType::ShowText(ShowTextEvent {
                 text: dump,
-                title: "Active application information (detect)".to_string(),
+                title: "当前活动窗口信息（检测）".to_string(),
             })
         },
         ..Default::default()
@@ -110,7 +110,7 @@ pub fn create_match_show_active_app_info() -> BuiltInMatch {
 pub fn create_match_show_logs() -> BuiltInMatch {
     BuiltInMatch {
         id: generate_next_builtin_id(),
-        label: "Show Espanso's logs",
+        label: "查看 Espanso 日志",
         triggers: vec!["#log#".to_string()],
         action: |_| EventType::ShowLogs,
         ..Default::default()

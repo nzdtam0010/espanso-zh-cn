@@ -309,6 +309,21 @@ void ui_update_tray_icon(void *window, int32_t index) {
 
 // Menu related methods
 
+std::wstring utf8_to_wstring(const std::string &str) {
+    if (str.empty()) {
+        return std::wstring();
+    }
+    int size_needed = MultiByteToWideChar(CP_UTF8, 0, str.c_str(),
+                                          static_cast<int>(str.size()), NULL, 0);
+    if (size_needed <= 0) {
+        return std::wstring();
+    }
+    std::wstring result(size_needed, L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, str.c_str(), static_cast<int>(str.size()),
+                        &result[0], size_needed);
+    return result;
+}
+
 void _insert_separator_menu(HMENU parent) {
     InsertMenu(parent, -1, MF_BYPOSITION | MF_SEPARATOR, 0, NULL);
 }
@@ -320,9 +335,8 @@ void _insert_single_menu(HMENU parent, json item) {
     std::string label = item["label"];
     uint32_t raw_id = item["id"];
 
-    // Convert to wide chars
-    std::wstring wide_label(label.length(), L'#');
-    mbstowcs(&wide_label[0], label.c_str(), label.length());
+    // Convert UTF-8 label to wide chars
+    std::wstring wide_label = utf8_to_wstring(label);
 
     InsertMenu(parent, -1, MF_BYPOSITION | MF_STRING, raw_id,
                wide_label.c_str());
@@ -338,9 +352,8 @@ void _insert_sub_menu(HMENU parent, json items) {
             HMENU subMenu = CreatePopupMenu();
             std::string label = item["label"];
 
-            // Convert to wide chars
-            std::wstring wide_label(label.length(), L'#');
-            mbstowcs(&wide_label[0], label.c_str(), label.length());
+            // Convert UTF-8 label to wide chars
+            std::wstring wide_label = utf8_to_wstring(label);
 
             InsertMenu(parent, -1, MF_BYPOSITION | MF_POPUP, (UINT_PTR)subMenu,
                        wide_label.c_str());

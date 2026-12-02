@@ -34,7 +34,7 @@ pub fn install_package(paths: &Paths, matches: &ArgMatches) -> Result<()> {
     let external = matches.is_present("external");
 
     info_println!(
-        "installing package: {} - version: {}",
+        "正在安装扩展包：{} - 版本：{}",
         package_name,
         version.unwrap_or("latest")
     );
@@ -67,17 +67,11 @@ pub fn install_package(paths: &Paths, matches: &ArgMatches) -> Result<()> {
     };
 
     if requires_external && !external {
-        error_eprintln!("Error: the requested package is hosted on an external repository");
-        error_eprintln!("and its contents may not have been verified by the espanso team.");
+        error_eprintln!("错误：请求的扩展包托管在外部仓库中，");
+        error_eprintln!("其内容可能未经 Espanso 团队验证。");
         error_eprintln!("");
-        error_eprintln!(
-            "For security reasons, espanso blocks packages that are not verified by default."
-        );
-        error_eprintln!(
-            "If you want to install the package anyway, you can proceed with the installation"
-        );
-        error_eprintln!("by passing the '--external' flag, but please do it only if you trust the");
-        error_eprintln!("source or you verified the contents of the package yourself.");
+        error_eprintln!("出于安全考虑，Espanso 默认禁止安装未经验证的扩展包。");
+        error_eprintln!("如果你信任该来源或已自行核查内容，可附加 '--external' 参数继续安装。");
         error_eprintln!("");
 
         bail!("installing from external repository without --external flag");
@@ -92,12 +86,12 @@ pub fn install_package(paths: &Paths, matches: &ArgMatches) -> Result<()> {
     )
     .context("unable to obtain compatible package provider")?;
 
-    info_println!("using package provider: {}", package_provider.name());
+    info_println!("使用扩展包源：{}", package_provider.name());
 
     let package = package_provider.download(&package_specifier)?;
 
     info_println!(
-        "found package: {} - version: {}",
+        "找到扩展包：{} - 版本：{}",
         package.name(),
         package.version()
     );
@@ -115,7 +109,7 @@ pub fn install_package(paths: &Paths, matches: &ArgMatches) -> Result<()> {
         )
         .context("unable to save package")?;
 
-    info_println!("package installed!");
+    info_println!("扩展包安装完成！");
 
     Ok(())
 }

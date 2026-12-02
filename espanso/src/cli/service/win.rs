@@ -38,7 +38,7 @@ pub fn register() -> Result<()> {
 pub fn unregister() -> Result<()> {
     let shortcut_path = get_startup_shortcut_file()?;
     if !shortcut_path.is_file() {
-        error_eprintln!("could not unregister espanso, as it's not registered");
+        error_eprintln!("无法取消注册 Espanso，因为它尚未注册");
         return Err(UnregisterError::EntryNotFound.into());
     }
 
@@ -66,11 +66,11 @@ pub fn is_registered() -> bool {
                     let current_path = std::env::current_exe().expect("unable to get exec path");
 
                     if current_path != target_path {
-                        warn_eprintln!("WARNING: Espanso is already registered as a service, but it points to another executable,");
-                        warn_eprintln!("which can create some inconsistencies.");
                         warn_eprintln!(
-              "To fix the problem, unregister and register espanso again with these commands:"
-            );
+                            "警告：Espanso 已注册为系统服务，但指向了另一个可执行文件，"
+                        );
+                        warn_eprintln!("这可能会导致行为不一致。");
+                        warn_eprintln!("如需修复，请依次运行以下命令重新注册 Espanso：");
                         warn_eprintln!("");
                         warn_eprintln!("   espanso service unregister");
                         warn_eprintln!("   espanso service register");

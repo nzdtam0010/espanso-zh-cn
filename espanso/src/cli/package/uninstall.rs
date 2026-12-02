@@ -35,7 +35,7 @@ pub fn uninstall_package(paths: &Paths, matches: &ArgMatches) -> Result<()> {
         .delete(package_name)
         .context("unable to delete package")?;
 
-    info_println!("package '{}' uninstalled!", package_name);
+    info_println!("扩展包 '{}' 已卸载！", package_name);
 
     Ok(())
 }

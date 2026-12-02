@@ -37,21 +37,19 @@ impl<'a> NotificationManager<'a> {
     }
 
     pub fn notify_start(&self) {
-        self.notify("Espanso is running!");
+        self.notify("Espanso 正在运行！");
     }
 
     pub fn notify_config_reloaded(&self, is_manual_restart: bool) {
         if is_manual_restart {
-            self.notify("Configuration reloaded!");
+            self.notify("配置已重载！");
         } else {
-            self.notify(
-        "Configuration reloaded! Espanso automatically loads new changes as soon as you save them.",
-      );
+            self.notify("配置已重载！保存配置文件后，Espanso 会自动加载更改。");
         }
     }
 
     pub fn notify_keyboard_layout_reloaded(&self) {
-        self.notify("Updated keyboard layout!");
+        self.notify("已更新键盘布局！");
     }
 }
 
@@ -63,15 +61,13 @@ impl espanso_engine::process::NotificationManager for NotificationManager<'_> {
         }
 
         if enabled {
-            self.notify("Espanso enabled!");
+            self.notify("Espanso 已启用！");
         } else {
-            self.notify("Espanso disabled!");
+            self.notify("Espanso 已禁用！");
         }
     }
 
     fn notify_rendering_error(&self) {
-        self.notify(
-            "An error occurred during rendering, please examine the logs for more information.",
-        );
+        self.notify("渲染内容时发生错误，请查看日志了解详情。");
     }
 }

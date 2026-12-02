@@ -1,52 +1,46 @@
-# espanso configuration file
+# Espanso 全局配置文件
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/config.schema.json
 
-# For a complete introduction, visit the official docs at: https://espanso.org/docs/
+# 完整使用说明请访问官方文档：https://espanso.org/docs/
 
-# You can use this file to define the global configuration options for espanso.
-# These are the parameters that will be used by default on every application,
-# but you can also override them on a per-application basis.
+# 你可以在此文件中定义 Espanso 的全局配置项。
+# 这些参数默认对所有应用程序生效，也可以按单个应用单独覆盖。
 
-# To make customization easier, this file contains some of the commonly used
-# parameters. Feel free to uncomment and tune them to fit your needs!
+# 为便于自定义，下面列出了部分常用配置项。
+# 取消注释并按需修改即可生效！
 
-# --- Toggle key
+# --- 开关快捷键（Toggle key）
 
-# Customize the key used to disable and enable espanso (when double tapped)
-# Available options: CTRL, SHIFT, ALT, CMD, OFF
-# You can also specify the key variant, such as LEFT_CTRL, RIGHT_SHIFT, etc...
+# 自定义用于快速禁用/启用 Espanso 的按键（双击触发）
+# 可选值：CTRL, SHIFT, ALT, CMD, OFF
+# 也可以指定左右按键，例如 LEFT_CTRL、RIGHT_SHIFT 等
 # toggle_key: ALT
-# You can also disable the toggle key completely with
+# 如需彻底关闭该快捷键，可设为：
 # toggle_key: OFF
 
-# --- Injection Backend
+# --- 文本注入后端（Injection Backend）
 
-# Espanso supports multiple ways of injecting text into applications. Each of
-# them has its quirks, therefore you may want to change it if you are having problems.
-# By default, espanso uses the "Auto" backend which should work well in most cases,
-# but you may want to try the "Clipboard" or "Inject" backend in case of issues.
+# Espanso 支持多种向应用输入文本的方式，各自特性略有差异，如遇兼容性问题可按需切换。
+# 默认使用 "Auto" 模式（大多数情况下表现良好），若遇到问题可尝试改为 "Clipboard" 或 "Inject"。
 # backend: Clipboard
 
-# --- Auto-restart
+# --- 自动重载（Auto-restart）
 
-# Enable/disable the config auto-reload after a file change is detected.
+# 开启/关闭检测到配置文件修改后的自动重载功能。
 # auto_restart: false
 
-# --- Clipboard threshold
+# --- 剪贴板阈值（Clipboard threshold）
 
-# Because injecting long texts char-by-char is a slow operation, espanso automatically
-# uses the clipboard if the text is longer than 'clipboard_threshold' characters.
+# 逐字符模拟输入长文本速度较慢，当文本长度超过 clipboard_threshold 个字符时，
+# Espanso 会自动改用剪贴板粘贴（并恢复原剪贴板内容）。
 # clipboard_threshold: 100
 
-# --- Regex Buffer Size
+# --- 正则缓冲区大小（Regex Buffer Size）
 
-# The maximum number of characters to hold in memory for regex triggers.
-# This value determines the maximum length of a regex trigger that can be
-# matched by espanso and by default have 30 chars.
-# It's advisable to keep this value reasonably low.
-# You might want to increase this value if you have very long triggers,
-# at the cost of higher memory usage.
+# 保存在内存中用于正则触发词匹配的最大字符数，默认为 30 个字符。
+# 该值决定了正则触发词可匹配的最大长度，建议保持在合理范围内；
+# 如需匹配很长的正则触发词可适当调大（会增加少量内存占用）。
 # max_regex_buffer_size: 30
 
-# For a list of all the available options, visit the official docs at: https://espanso.org/docs/
+# 查看全部可用配置项，请访问官方文档：https://espanso.org/docs/

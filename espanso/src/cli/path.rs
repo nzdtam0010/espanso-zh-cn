@@ -60,9 +60,9 @@ fn path_main(args: CliModuleArgs) -> i32 {
                 .to_string_lossy()
         );
     } else {
-        println!("Config: {}", paths.config.to_string_lossy());
-        println!("Packages: {}", paths.packages.to_string_lossy());
-        println!("Runtime: {}", paths.runtime.to_string_lossy());
+        println!("配置目录 (Config): {}", paths.config.to_string_lossy());
+        println!("扩展包目录 (Packages): {}", paths.packages.to_string_lossy());
+        println!("运行时目录 (Runtime): {}", paths.runtime.to_string_lossy());
     }
 
     0

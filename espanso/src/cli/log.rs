@@ -36,7 +36,7 @@ fn log_main(args: CliModuleArgs) -> i32 {
     let log_file = paths.runtime.join(crate::LOG_FILE_NAME);
 
     if !log_file.exists() {
-        eprintln!("No log file found.");
+        eprintln!("未找到日志文件。");
         return 2;
     }
 
@@ -47,7 +47,7 @@ fn log_main(args: CliModuleArgs) -> i32 {
             println!("{line}");
         }
     } else {
-        eprintln!("Error reading log file");
+        eprintln!("读取日志文件时出错");
         return 1;
     }
 

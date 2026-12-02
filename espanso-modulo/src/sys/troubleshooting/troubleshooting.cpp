@@ -60,8 +60,9 @@ class ErrorSetPanel : public wxPanel {
         header_sizer = new wxBoxSizer(wxHORIZONTAL);
 
         wxString path = wxString::FromUTF8(error_set_metadata->file_path);
-        wxString filename = wxString::Format(wxT("\u2022 %s (%i errors)"), path,
-                                             error_set_metadata->errors_count);
+        wxString filename = wxString::Format(
+            wxString::FromUTF8("\u2022 %s（%i 个错误）"), path,
+            error_set_metadata->errors_count);
         filename_label = new wxStaticText(this, wxID_ANY, filename,
                                           wxDefaultPosition, wxDefaultSize, 0);
         filename_label->Wrap(-1);
@@ -74,18 +75,19 @@ class ErrorSetPanel : public wxPanel {
 
         header_sizer->Add(0, 0, 1, wxEXPAND, 5);
 
-        open_file_btn = new wxButton(this, wxID_ANY, wxT("Open file"),
-                                     wxDefaultPosition, wxDefaultSize, 0);
+        open_file_btn =
+            new wxButton(this, wxID_ANY, wxString::FromUTF8("打开文件"),
+                         wxDefaultPosition, wxDefaultSize, 0);
         header_sizer->Add(open_file_btn, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
         main_file_sizer->Add(header_sizer, 0, wxEXPAND, 5);
 
         wxString errors_text = wxEmptyString;
         for (int i = 0; i < error_set_metadata->errors_count; i++) {
-            wxString level = wxT("ERROR");
+            wxString level = wxString::FromUTF8("错误");
             if (error_set_metadata->errors[i].level ==
                 ERROR_METADATA_LEVEL_WARNING) {
-                level = wxT("WARNING");
+                level = wxString::FromUTF8("警告");
             }
             wxString error_text = wxString::Format(
                 wxT("[%s] %s\n"), level,
@@ -144,15 +146,15 @@ DerivedTroubleshootingFrame::DerivedTroubleshootingFrame(wxWindow *parent)
     if (troubleshooting_metadata->error_sets_count == 0) {
         dont_show_checkbox->Hide();
         ignore_button->Hide();
-        info_label->SetLabel(wxT("Looks like your configuration is correct!"));
-        title_label->SetLabel(wxT("No errors detected"));
+        info_label->SetLabel(wxString::FromUTF8("你的配置文件没有发现问题！"));
+        title_label->SetLabel(wxString::FromUTF8("未检测到错误"));
     } else if (troubleshooting_metadata->is_fatal_error) {
         dont_show_checkbox->Hide();
         ignore_button->Hide();
         info_label->SetLabel(
-            wxT("Espanso couldn't load some files due to configuration errors "
-                "and won't be able to start until you fix them."));
-        title_label->SetLabel(wxT("Errors detected, action needed"));
+            wxString::FromUTF8("由于配置文件存在错误，Espanso 无法加载部分文件，"
+                               "修复前无法启动。"));
+        title_label->SetLabel(wxString::FromUTF8("检测到错误，需要处理"));
     }
 
     // If there is just one error, expand the error panel to fit the container
